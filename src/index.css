@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+@source './**/*.{ts,tsx,js,jsx}';
+@config '../tailwind.config.js';
+
+/* Dark-first base styles */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  @apply bg-navy-950 text-slate-300 font-sans;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+/* Scrollbar customization for dark UI */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(167, 139, 250, 0.55) rgba(13, 21, 48, 0.35);
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.35);
+  border-radius: 999px;
+  border: 2px solid rgba(13, 21, 48, 0.35);
+}
+
+*::-webkit-scrollbar-track {
+  background: rgba(9, 12, 28, 0.35);
+}
+

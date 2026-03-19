@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1533"/>
+      <stop offset="0.55" stop-color="#0a0f24"/>
+      <stop offset="1" stop-color="#090b18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="30%" cy="20%" r="60%">
+      <stop offset="0" stop-color="#aa3bff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#aa3bff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+
+  <g opacity="0.9">
+    <path d="M180 520 C 290 410, 410 400, 520 490 C 640 590, 740 590, 860 495 C 970 415, 1080 420, 1150 470"
+      fill="none" stroke="#c084fc" stroke-opacity="0.35" stroke-width="4"/>
+    <path d="M140 560 C 260 430, 420 410, 560 520 C 690 620, 820 620, 980 510 C 1090 430, 1160 450, 1210 480"
+      fill="none" stroke="#a78bfa" stroke-opacity="0.25" stroke-width="3"/>
+  </g>
+
+  <!-- Mock "video" frame -->
+  <rect x="110" y="90" width="1060" height="540" rx="28" fill="#050711" fill-opacity="0.55" stroke="#ffffff" stroke-opacity="0.10"/>
+
+  <g transform="translate(640 360)">
+    <circle r="64" fill="#fb7c5a" fill-opacity="0.22" stroke="#fb7c5a" stroke-opacity="0.7" stroke-width="2"/>
+    <polygon points="-22,-16 32,0 -22,16" fill="#fb7c5a" />
+  </g>
+
+  <text x="640" y="640" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    font-size="22" fill="#cbd5e1" fill-opacity="0.75">
+    MOCK VIDEO POSTER
+  </text>
+</svg>
+
