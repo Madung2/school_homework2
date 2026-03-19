@@ -1,73 +1,178 @@
-# React + TypeScript + Vite
+# 로컬 비디오 WebGPU 분석기
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+브라우저에서 직접 로컬 비디오를 열고, 대표 프레임을 추출한 뒤 WebGPU 기반 비전 모델로 분석하는 React + TypeScript + Vite 프로젝트입니다.
 
-Currently, two official plugins are available:
+백엔드 없이 동작하며, 분석은 브라우저 안에서 수행됩니다.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 주요 기능
 
-## React Compiler
+- 로컬 비디오 파일 선택 및 재생
+- `canvas`를 이용한 대표 프레임 추출
+- WebGPU 기반 브라우저 추론
+- 분석 결과를 한국어 마크다운으로 표시
+- 별도 서버 없이 프론트엔드만으로 실행
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 사용 모델
 
-## Expanding the ESLint configuration
+- 런타임: `@huggingface/transformers`
+- 추론 방식: WebGPU
+- 현재 연결 모델: `onnx-community/FastVLM-0.5B-ONNX`
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+첫 분석 시에는 모델 파일을 브라우저가 다운로드하므로 시간이 꽤 걸릴 수 있습니다. 이후에는 브라우저 캐시를 사용해서 더 빨라질 수 있습니다.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 권장 환경
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Node.js 20 이상 권장
+- npm 10 이상 권장
+- 최신 Chrome 또는 Edge 권장
+- WebGPU 사용 가능한 환경 권장
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+주의:
+
+- Safari, Firefox에서는 WebGPU 지원 상태에 따라 동작이 불안정할 수 있습니다.
+- 첫 실행 시 모델 다운로드량이 크기 때문에 네트워크 상태가 중요합니다.
+- GPU/메모리 사양에 따라 로딩 시간과 분석 속도가 달라집니다.
+
+## 설치 방법
+
+프로젝트 루트에서 아래 명령을 실행합니다.
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 개발 서버 실행
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+실행 후 터미널에 표시되는 로컬 주소로 접속합니다. 보통은 아래 주소 중 하나입니다.
+
+- `http://localhost:5173`
+- `http://127.0.0.1:5173`
+
+## 실제 사용 순서
+
+1. 브라우저에서 앱을 엽니다.
+2. `영상 선택` 버튼으로 로컬 비디오 파일(`mp4`, `webm`, `mov`)을 선택합니다.
+3. 플레이어에 영상이 표시되면 `화면 분석` 버튼을 누릅니다.
+4. 앱이 대표 프레임을 추출합니다.
+5. 첫 분석이라면 모델을 브라우저에 다운로드하고 초기화합니다.
+6. 분석 결과가 오른쪽 패널에 표시됩니다.
+
+## 제공 스크립트
+
+### 개발 서버
+
+```bash
+npm run dev
+```
+
+Vite 개발 서버를 실행합니다.
+
+### 프로덕션 빌드
+
+```bash
+npm run build
+```
+
+TypeScript 타입 체크 후 프로덕션 빌드를 생성합니다.
+
+### 빌드 결과 미리보기
+
+```bash
+npm run preview
+```
+
+빌드된 결과를 로컬에서 미리 확인할 수 있습니다.
+
+### 린트 검사
+
+```bash
+npm run lint
+```
+
+ESLint로 코드 스타일과 기본 오류를 검사합니다.
+
+## 자주 겪는 문제
+
+### 1. WebGPU를 사용할 수 없다고 나올 때
+
+가능한 원인:
+
+- 브라우저가 WebGPU를 지원하지 않음
+- 브라우저 버전이 너무 낮음
+- 회사/학교 PC 정책으로 GPU 기능이 제한됨
+
+해결 방법:
+
+- 최신 Chrome 또는 Edge 사용
+- 브라우저 업데이트
+- 가능하면 개인 PC에서 테스트
+
+### 2. 첫 분석이 너무 느릴 때
+
+가능한 원인:
+
+- 모델을 처음 다운로드 중
+- GPU 성능이 낮음
+- 네트워크 속도가 느림
+
+해결 방법:
+
+- 첫 분석은 기다린 뒤 다시 시도
+- 다른 큰 프로그램 종료
+- 더 짧은 영상 파일로 먼저 테스트
+
+### 3. 영상은 재생되는데 분석이 실패할 때
+
+가능한 원인:
+
+- 브라우저 메모리 부족
+- WebGPU 초기화 실패
+- 영상 파일 메타데이터 읽기 실패
+
+해결 방법:
+
+- 페이지 새로고침 후 다시 시도
+- 더 작은 해상도의 영상으로 테스트
+- 브라우저를 완전히 종료 후 재실행
+
+## 현재 구현 범위
+
+- 입력: 로컬 비디오 파일
+- 분석 방식: 대표 프레임 1장 기반 분석
+- 출력: 프레임 설명 + 분석 메타데이터
+
+아직 포함되지 않은 범위:
+
+- 유튜브 URL 직접 분석
+- 백엔드 기반 다운로드/변환
+- 다중 프레임(3~5장) 종합 요약
+- 장면 전환 기반 키프레임 선택
+
+## 프로젝트 구조
+
+주요 파일:
+
+- `src/App.tsx`: 전체 상태와 분석 흐름 관리
+- `src/components/UrlDownloadBar.tsx`: 로컬 파일 선택 UI
+- `src/components/VideoPanel.tsx`: 로컬 비디오 플레이어와 분석 버튼
+- `src/components/AnalysisPanel.tsx`: 프롬프트, 옵션, 결과 표시
+- `src/services/videoService.ts`: 비디오 메타데이터 읽기, 프레임 추출, 분석 흐름
+- `src/services/browserVisionModel.ts`: WebGPU 모델 로딩 및 추론
+- `src/types.ts`: 앱 전반에서 사용하는 타입 정의
+
+## 개발 메모
+
+- 첫 분석 시 모델 다운로드가 발생하므로 UX상 로딩이 길 수 있습니다.
+- 모델 관련 대용량 파일 때문에 프로덕션 빌드 시 chunk size 경고가 나올 수 있습니다.
+- 현재는 대표 프레임 1장만 사용하므로, 영상 전체 맥락 분석은 제한적입니다.
+
+## 다음 확장 아이디어
+
+- 3~5개 프레임 샘플링 후 종합 요약 생성
+- 사용자가 직접 분석 시점을 선택하는 UI 추가
+- Web Worker로 모델 추론 분리
+- 모델 로딩 진행률을 더 세밀하게 표시
